@@ -279,3 +279,5 @@ def ... {
     fmt.Println("A")
 }
 ```
+
+Ao usar a palavra-chave **defer** a função é colocada em uma pilha (**Stack, LIFO**)
