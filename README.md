@@ -6,13 +6,13 @@
 
 Cada programa Go é composto de **PACOTES**.
 
-Os programas começam a ser rodados pelo pacote **main**.
+Os programas começam a ser rodados pelo pacote **Main**.
 
 ### 2 - Importações
 
 Por convensão, o nome do pacote é o mesmo que o último elemento do caminho de importação.
 
-Uma única declaração **import** pode importar múltiplos pacotes (Isso é uma boa prática).
+Uma única declaração **Import** pode importar múltiplos pacotes (Isso é uma boa prática).
 
 ### 3 - Exportações
 
@@ -49,7 +49,7 @@ func teste(...) (x, y, int) ...
 
 Esses nomes devem ser usados para documentar o significado dos valores retornados.
 
-A declaração de um **return** que não tenha nenhum argumento é conhecido como retorno "nu" e retorna os valores do 
+A declaração de um **Return** que não tenha nenhum argumento é conhecido como retorno "nu" e retorna os valores do 
 "retorno nomeado". Retorno nu deve ser apenas utilizado em funções curtas, já que em longas pode atrapalhar a legibilidade.
 
 ```go
@@ -61,11 +61,38 @@ func teste(a int) (x, y, int) {
 }
 ```
 
+Funções também são valores, então podem ser passadas como argumentos, retornadas e tratadas de qualquer maneira que um valor poderia ser utilizado.
+
+Funções também podem ser **Clousures** que são funções valor que referênciam valores de fora de seu corpo, estando vinculadas a elas.
+
+
+```go
+func adder() func(int) int {
+	sum := 0
+	return func(x int) int {
+		sum += x
+		return sum
+	}
+}
+
+func main() {
+    // cada sum de cada adder é uma variável diferente
+    // adder é uma Clousure
+	pos, neg := adder(), adder() 
+	for i := 0; i < 10; i++ {
+		fmt.Println(
+			pos(i),
+			neg(-2*i),
+		)
+	}
+}
+```
+
 ### 5 - Variáveis
 
-A declaração de variáveis é feita através da palavra-chave **var** que declara uma lista de variáveis que devem receber seu tipo por último.
+A declaração de variáveis é feita através da palavra-chave **Var** que declara uma lista de variáveis que devem receber seu tipo por último.
 
-A declaração usando **var** pode ficar tanto em nível de pacote como de função.
+A declaração usando **Var** pode ficar tanto em nível de pacote como de função.
 
 ```go
 package main
@@ -78,7 +105,7 @@ func main() {
 }
 ```
 
-Dentro de funções é possível fazer um declaramento mais curto usando **:=**, o que omite a palavra-chave **var** e faz uma tipagem implicíta (baseado no valor que é atribuído). Fora de funções a declaração só pode ser feita usando palavras-chave.
+Dentro de funções é possível fazer um declaramento mais curto usando **:=**, o que omite a palavra-chave **Var** e faz uma tipagem implicíta (baseado no valor que é atribuído). Fora de funções a declaração só pode ser feita usando palavras-chave.
 
 ```go
 func ... {
@@ -152,7 +179,7 @@ def ... {
 
 ### 6 - Constantes
 
-Constantes são declaradas usando a palavra-chave **const**, não podendo ser declaradas com a síntaxe :=,  e podem ser dos tipos:
+Constantes são declaradas usando a palavra-chave **Const**, não podendo ser declaradas com a síntaxe :=,  e podem ser dos tipos:
 - character;
 - string;
 - boolean;
@@ -160,7 +187,7 @@ Constantes são declaradas usando a palavra-chave **const**, não podendo ser de
 
 ### 7 - Loops
 
-Go tem apenas um constructo de looping, sendo este o **for**. O constructo **for** é composto por 3 componentes, todos separados por ponto e vírgula, não necessitando estar entre parêntesis:
+Go tem apenas um constructo de looping, sendo este o **For**. O constructo **For** é composto por 3 componentes, todos separados por ponto e vírgula, não necessitando estar entre parêntesis:
 -  **instrução inicial** (opcional): 
     - executada antes da primeira iteração;
     - onde são declaradas variáveis que só existem no contexto do for;
@@ -210,7 +237,7 @@ def ... {
 
 ### 8 - Condicionais
 
-A declaração **if** não precisa de parêntesis. Ela pode receber uma instrução inicial assim como o **for**. Ela pode ser seguida de um **else**, uma condição que ocorre caso a caso a condição do **if** não seja atendida. Variáveis do contexto de **if** também estão disponíveis no contexto de **else**
+A declaração **If** não precisa de parêntesis. Ela pode receber uma instrução inicial assim como o **For**. Ela pode ser seguida de um **Else**, uma condição que ocorre caso a caso a condição do **if** não seja atendida. Variáveis do contexto de **If** também estão disponíveis no contexto de **Else**
 
 ```go
 def ... {
@@ -230,11 +257,11 @@ def ... {
 }
 ```
 
-A declaração **switch** é uma maneira de declarar uma sequência de **if** e **elses**. 
+A declaração **Switch** é uma maneira de declarar uma sequência de **If** e **Elses**. 
 
-Ele roda apenas o **case** que atende o caso e não precisa de um **break** para cada um, dado que isso é providenciado automaticamente. Os **cases** são avaliados de cima para baixo.
+Ele roda apenas o **Case** que atende o caso e não precisa de um **Break** para cada um, dado que isso é providenciado automaticamente. Os **Cases** são avaliados de cima para baixo.
 
-O switch também pode receber uma **instrução inicial**, assim como o **for** e o **if**.
+O switch também pode receber uma **instrução inicial**, assim como o **For** e o **If**.
 
 ```go
 func ... {
@@ -251,7 +278,7 @@ func ... {
 }
 ```
 
-Um **switch** não precisa necessariamente de uma condição declarada (nesse caso, é equivalente a um **switch** true).
+Um **Switch** não precisa necessariamente de uma condição declarada (nesse caso, é equivalente a um **Switch** true).
 
 ```go
 
@@ -270,7 +297,7 @@ def func ... {
 
 ```
 
-A declaração **defer** adia a execução de uma função até o final do retorno da mesma. Os argumentos em si são avaliados no momento, mas a execução é adiada
+A declaração **Defer** adia a execução de uma função até o final do retorno da mesma. Os argumentos em si são avaliados no momento, mas a execução é adiada
 
 ```go
 def ... {
@@ -280,4 +307,239 @@ def ... {
 }
 ```
 
-Ao usar a palavra-chave **defer** a função é colocada em uma pilha (**Stack, LIFO**)
+Ao usar a palavra-chave **Defer** a função é colocada em uma pilha (**Stack, LIFO**)
+
+### 9 - Ponteiros
+
+Go tem ponteiros, que são estruturas que armazenam o endereço da memória para um valor.
+
+O tipo *T é um ponteiro para um valor **T** e o valor zero de um ponteiro é **nil**.
+
+O operador **&** (&a) gera um ponteiro que aponta para o endereço de memória de um operando.
+
+O operador * (*b) acessa o valor salvo no endereço de memória de um ponteiro.
+
+Resumindo:
+- o operador **&** retorna o endereço de memória;
+- o operador * retorna o valor;
+
+```go
+import (
+	"fmt"
+)
+
+func main() {
+	inteiro := 1        // -> um inteiro
+	var ponteiro *int   // -> um ponteiro para armazenar endereço de memória de valores inteiros
+    ponteiro = &inteiro // -> armazena o endereço de memória de "inteiro" em "ponteiro"
+	*ponteiro = 2       // -> altera o valor de "inteiro" através de "ponteiro"
+}
+```
+
+### 10 - Structs
+
+**Structs** são coleções de campos e seus campos são acessados usando **.**.
+
+```go
+type Vertice struct {
+    X int
+    Y int
+}
+
+fun main() {
+    v := Vertice{1, 2}
+    fmt.Println(v)
+
+    v.X = 4
+
+    fmt.Println(v.X)
+}
+```
+
+Os campos de uma **Struct** podem ser acessados através de ponteiro, tendo inclusive uma notação que omite o * para tornar mais fácil o acesso.
+
+```go
+type Vertice struct {
+    X int
+    Y int
+}
+
+fun main() {
+    v := Vertice{1, 2}
+    ponteiro := &v
+
+    p.X = 4 // mesmo que (*p).X
+
+    fmt.Println(v)
+}
+```
+
+Uma **Struct** pode ser criada apenas chamando por seu nome e passando seus campos. Ao usar a síntaxe **NomeCampo: valor** é possível determinar qual campos recebe qual valor sem depender da ordem e não passar um valor para um campo fara com que seja o valor zero do seu respectivo tipo. O prefixo **&** retorna o ponteiro para o valor da estrutura.
+
+```go
+type Vertice struct {
+    X, Y int
+}
+
+def main() {
+    verticeA = Vertex{1, 2} // -> Vertice X=1, Y=2
+    verticeB = Vertex{X: 1} // -> Vertice X=1, Y=0
+    verticeC = Vertex{}     // -> Vertice X=0, Y=0
+    ponteiroA = &verticeA   // -> tipo *Vertice
+}
+
+```
+
+### 11 - Arrays
+
+A estrutura **Array** é o tipo **[n]T** onde **n** é uma quantidade de valores e **T** é um tipo. Importante notar que uma estrutura **Array** não pode ser redimensionado (ter sua quantidade de valores alterada).
+
+```go
+def main() {
+    var array [2]string
+    
+    array[0] = "A"
+    array[1] = "B"
+}
+```
+
+### 12 - Slices
+
+A estrutura **Slice** é uma estrutura que armazena uma quantidade **n** de valores, mas que ao crontrário de um **Array**, pode ser redimensionada dinamicamente. O tipo **[]T** é uma **Slice** de elementos do tipo **T**, incluindo outras **Slices**.
+
+Uma **Slice** pode ser criadas a partir de um array recebendo dois índices (limite inferior e limite superior) separados por **:**, que a preenchem com valores incluindo o limite inferior até excluindo o limite superior ([limite inferior : limite superior[)
+
+```go
+func main() {
+	array := [10]int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+	var slice []int = array[1:4]
+}
+```
+
+**Slices** não armazenam nenhum dado por si só, mas na verdade apenas descrevem uma seção de um **Array**.
+
+Mudar valores em um **Slice** vai refletir nos valores de todos os **Slices** que estiverem referenciando o mesmo **Array**
+
+Um **Slice** literal é igual a um **Array** literal, só que sem o tamanho, e sua criação cria um **Array** e em seguida um **Slice** que referencia este **Array**
+
+**Slices** podem ser criados com o limite inferior (padrão 0) e/ou limite superior omitidos (padrão tamanho do **Array** de referência)
+
+```go
+func main() {
+	array := [10]int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+
+	var sliceA []int = array[1:4]
+    var sliceB []int = array[:4]
+    var sliceC []int = array[1:]
+    var sliceD []int = array[:]
+}
+```
+
+Uma **Slice** tem duas propriedades importantes:
+- comprimento:
+    - É quantidade de elementos que ela contém;
+    - É obtida através da expressão **Len**;
+- capacidade:
+     - É quantidade de elementos que o **Array** ao qual ela referencia possuí;
+    - É obtida através da expressão **Cap()**;
+
+O valor zero de uma **Slice** é **Nil** e, nesses casos, ela tem comprimento e capacidade 0 e não referência nenhum **Array**.
+
+**Slices** podem ser criadas usando a função interna **Make** que aloca um **Array** de zeros e retorna a **Slice** já vínculada à este **Array**. Ela aceita como parâmetros, em ordem, o **Array**, o comprimento e a capacidade (opcional).
+
+```go
+func main() {
+    a := make([]int, 5)
+    b := make([]int, 0, 5)
+}
+```
+
+É possível adicionar novos valores à uma **Slice** usando a função interna **Append** que adiciona valores ao fim da **Slice**. Caso a quantidade de valores inseridos ultrapasse a capacidade do **Slice** (dado o **Array** que ela referencia), a função **Append** aloca um novo **Array** que comporte esta quantidade, retornando uma **Slice** que aponte para o novo **Array** alocado.
+
+
+```go
+func main() {
+    var slice []int
+
+    slice = append(slice, 0)
+    slice = aplend(slice, 1, 2, ..., 100)
+}
+```
+
+### 13 - Range
+
+O **Range** permite usar o **For** para iterar através de um **Slice** ou um **Map**, retornando, nesta ordem, o índice e uma cópia do elemento neste índice. Ambos os valores podem ser ignorados usando **_** e o valor também pode ser omitido.
+
+```go
+func main() {
+    var slice = ...
+
+    for indice, valor := range slice {
+        ...
+    }
+
+    for _, valor := range slice {
+        ...
+    }
+
+    for indice, _ := range slice {
+        ...
+    }
+
+    for indice := range slice {
+        ...
+    }
+}
+```
+
+### 14 - Maps
+
+Um **Map** mapeia chaves para valores. O valor zero de um **Map** é **Nil** e não possuí chaves nem pode ter chaves adicionadas.
+
+A função interna **Make** também pode retornar um **Map** de um determinado tipo inicializado e pronto para o uso.
+
+```go
+func main() {
+    mapa = make(map[string]string)
+
+    mapa["a"] = "b"
+}
+```
+
+Um **Map** literal é igual a uma **Struct** literal, mas suas chaves são obrigatórias. Já os valores, caso sejam um tipo nomeado, o nome do tipo pode ser omitido do valor quando este for atribuído à uma chave.
+
+```go
+type Vertice struct {
+    X, Y float
+}
+
+func main() {
+    var mapaA = map[string]Vertice{
+        "casa": Vertice{1, 2}
+        "trabalho": Vertice{2, 1}
+    }
+
+    var mapaB = map[string]Vertice{
+        "casa": {1, 2}
+        "trabalho": {2, 1}
+    }
+}
+```
+
+A função interna **Delete** pode ser usada para deletar um elemento de um **Map**. Ao buscar um elemento, é retornado um par de valores sendo o primeiro o elemento (ou o valor zero do tipo do elemento) e o segundo um booleano que representa se o elemento existe ou não no **Map**
+
+```go
+
+func main() {
+    var mapa = map[string]string{
+        "a": "x"
+        "b": "y"
+    }
+
+    elementoB, existe = mapa["b"] // -> y, true
+    delete(mapa, "b")
+    elementoB, existe = mapa["b"] // -> "", false
+}
+```
+
+## 002 - Métodos e Interfaces
