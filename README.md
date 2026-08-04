@@ -22,13 +22,13 @@ Apenas nomes com a primeira letra em maiúsculo são exportados e, por consequê
 
 Funções podem receber 0 ou mais argumentos. 
 
-Em funções o tipo dos parâmetro que ela recebe é declarado logo aṕos o nome da variável.
+Em funções o **Tipo** dos parâmetro que ela recebe é declarado logo aṕos o nome da variável.
 
 ```go
 func add (x int, y int) ...
 ``` 
 
-Caso dois ou mais parâmetros da função compartilhem o mesmo tipo é possível passar o tipo apenas no último (omitindo a declaração de todo o resto que vem antes)
+Caso dois ou mais parâmetros da função compartilhem o mesmo **Tipo** é possível passar o **Tipo** apenas no último (omitindo a declaração de todo o resto que vem antes)
 
 ```go
 func add (x, y int) ...
@@ -90,7 +90,7 @@ func main() {
 
 ### 5 - Variáveis
 
-A declaração de variáveis é feita através da palavra-chave **Var** que declara uma lista de variáveis que devem receber seu tipo por último.
+A declaração de variáveis é feita através da palavra-chave **Var** que declara uma lista de variáveis que devem receber seu **Tipo** por último.
 
 A declaração usando **Var** pode ficar tanto em nível de pacote como de função.
 
@@ -113,7 +113,7 @@ func ... {
 }
 ```
 
-Os tipos básicos em GO são os seguintes:
+Os **Tipos** básicos em GO são os seguintes:
 
 - bool;
 - string;
@@ -136,17 +136,17 @@ def ... {
 }
 ```
 
-Os tipos int, uint e uintptr são de tamanhos de acordo com o sistema (32-bits ou 64-bits).
+Os **Tipos** int, uint e uintptr são de tamanhos de acordo com o sistema (32-bits ou 64-bits).
 
-Sempre que for necessário usar um valor int, usar o tipo int a não ser que exista algum motivo específico para que algum dos outros tipos seja utilizado. 
+Sempre que for necessário usar um valor int, usar o **Tipo** int a não ser que exista algum motivo específico para que algum dos outros **Tipos** seja utilizado. 
 
 Variáveis declarados sem um valor inicial explícito recebem o valor zero que é:
 
-- 0 para tipos numéricos;
-- false para tipo booleano;
+- 0 para **Tipos** numéricos;
+- false para **Tipo** booleano;
 - "" para strings;
 
-Para converter valores se usa a expressão **T(v)** que converte o valor **v** para o tipo **T**.
+Para converter valores se usa a expressão **T(v)** que converte o valor **v** para o **Tipo** **T**.
 
 ```go
 def ... {
@@ -162,7 +162,7 @@ def ... {
 }
 ```
 
-Quando não especificado, a tipo da varíavel é determinado pelo elemento do lado direito.
+Quando não especificado, a **Tipo** da varíavel é determinado pelo elemento do lado direito.
 
 ```go
 def ... {
@@ -179,7 +179,7 @@ def ... {
 
 ### 6 - Constantes
 
-Constantes são declaradas usando a palavra-chave **Const**, não podendo ser declaradas com a síntaxe :=,  e podem ser dos tipos:
+Constantes são declaradas usando a palavra-chave **Const**, não podendo ser declaradas com a síntaxe :=,  e podem ser dos **Tipos**:
 - character;
 - string;
 - boolean;
@@ -313,7 +313,7 @@ Ao usar a palavra-chave **Defer** a função é colocada em uma pilha (**Stack, 
 
 Go tem ponteiros, que são estruturas que armazenam o endereço da memória para um valor.
 
-O tipo *T é um ponteiro para um valor **T** e o valor zero de um ponteiro é **nil**.
+O **Tipo** *T é um ponteiro para um valor **T** e o valor zero de um ponteiro é **nil**, o **Método** será chamado com um **nil Receiver**..
 
 O operador **&** (&a) gera um ponteiro que aponta para o endereço de memória de um operando.
 
@@ -374,7 +374,7 @@ fun main() {
 }
 ```
 
-Uma **Struct** pode ser criada apenas chamando por seu nome e passando seus campos. Ao usar a síntaxe **NomeCampo: valor** é possível determinar qual campos recebe qual valor sem depender da ordem e não passar um valor para um campo fara com que seja o valor zero do seu respectivo tipo. O prefixo **&** retorna o ponteiro para o valor da estrutura.
+Uma **Struct** pode ser criada apenas chamando por seu nome e passando seus campos. Ao usar a síntaxe **NomeCampo: valor** é possível determinar qual campos recebe qual valor sem depender da ordem e não passar um valor para um campo fara com que seja o valor zero do seu respectivo **Tipo**. O prefixo **&** retorna o ponteiro para o valor da estrutura.
 
 ```go
 type Vertice struct {
@@ -385,14 +385,14 @@ def main() {
     verticeA = Vertex{1, 2} // -> Vertice X=1, Y=2
     verticeB = Vertex{X: 1} // -> Vertice X=1, Y=0
     verticeC = Vertex{}     // -> Vertice X=0, Y=0
-    ponteiroA = &verticeA   // -> tipo *Vertice
+    ponteiroA = &verticeA   // -> **Tipo** *Vertice
 }
 
 ```
 
 ### 11 - Arrays
 
-A estrutura **Array** é o tipo **[n]T** onde **n** é uma quantidade de valores e **T** é um tipo. Importante notar que uma estrutura **Array** não pode ser redimensionado (ter sua quantidade de valores alterada).
+A estrutura **Array** é o **Tipo** **[n]T** onde **n** é uma quantidade de valores e **T** é um **Tipo**. Importante notar que uma estrutura **Array** não pode ser redimensionado (ter sua quantidade de valores alterada).
 
 ```go
 def main() {
@@ -405,7 +405,7 @@ def main() {
 
 ### 12 - Slices
 
-A estrutura **Slice** é uma estrutura que armazena uma quantidade **n** de valores, mas que ao crontrário de um **Array**, pode ser redimensionada dinamicamente. O tipo **[]T** é uma **Slice** de elementos do tipo **T**, incluindo outras **Slices**.
+A estrutura **Slice** é uma estrutura que armazena uma quantidade **n** de valores, mas que ao crontrário de um **Array**, pode ser redimensionada dinamicamente. O **Tipo** **[]T** é uma **Slice** de elementos do **Tipo** **T**, incluindo outras **Slices**.
 
 Uma **Slice** pode ser criadas a partir de um array recebendo dois índices (limite inferior e limite superior) separados por **:**, que a preenchem com valores incluindo o limite inferior até excluindo o limite superior ([limite inferior : limite superior[)
 
@@ -443,7 +443,7 @@ Uma **Slice** tem duas propriedades importantes:
      - É quantidade de elementos que o **Array** ao qual ela referencia possuí;
     - É obtida através da expressão **Cap()**;
 
-O valor zero de uma **Slice** é **Nil** e, nesses casos, ela tem comprimento e capacidade 0 e não referência nenhum **Array**.
+O valor zero de uma **Slice** é **nil**, o **Método** será chamado com um **nil Receiver**. e, nesses casos, ela tem comprimento e capacidade 0 e não referência nenhum **Array**.
 
 **Slices** podem ser criadas usando a função interna **Make** que aloca um **Array** de zeros e retorna a **Slice** já vínculada à este **Array**. Ela aceita como parâmetros, em ordem, o **Array**, o comprimento e a capacidade (opcional).
 
@@ -494,9 +494,9 @@ func main() {
 
 ### 14 - Maps
 
-Um **Map** mapeia chaves para valores. O valor zero de um **Map** é **Nil** e não possuí chaves nem pode ter chaves adicionadas.
+Um **Map** mapeia chaves para valores. O valor zero de um **Map** é **nil**, o **Método** será chamado com um **nil Receiver**. e não possuí chaves nem pode ter chaves adicionadas.
 
-A função interna **Make** também pode retornar um **Map** de um determinado tipo inicializado e pronto para o uso.
+A função interna **Make** também pode retornar um **Map** de um determinado **Tipo** inicializado e pronto para o uso.
 
 ```go
 func main() {
@@ -506,7 +506,7 @@ func main() {
 }
 ```
 
-Um **Map** literal é igual a uma **Struct** literal, mas suas chaves são obrigatórias. Já os valores, caso sejam um tipo nomeado, o nome do tipo pode ser omitido do valor quando este for atribuído à uma chave.
+Um **Map** literal é igual a uma **Struct** literal, mas suas chaves são obrigatórias. Já os valores, caso sejam um **Tipo** nomeado, o nome do **Tipo** pode ser omitido do valor quando este for atribuído à uma chave.
 
 ```go
 type Vertice struct {
@@ -526,7 +526,7 @@ func main() {
 }
 ```
 
-A função interna **Delete** pode ser usada para deletar um elemento de um **Map**. Ao buscar um elemento, é retornado um par de valores sendo o primeiro o elemento (ou o valor zero do tipo do elemento) e o segundo um booleano que representa se o elemento existe ou não no **Map**
+A função interna **Delete** pode ser usada para deletar um elemento de um **Map**. Ao buscar um elemento, é retornado um par de valores sendo o primeiro o elemento (ou o valor zero do **Tipo** do elemento) e o segundo um booleano que representa se o elemento existe ou não no **Map**
 
 ```go
 
@@ -543,3 +543,146 @@ func main() {
 ```
 
 ## 002 - Métodos e Interfaces
+
+### 15 - Métodos 
+
+GO não possuí classes, porém é possível criar **Métodos** para os **Tipos** (qualquer **Tipo**). **Métodos** são funções que recebem um argumento especial chamado **Receiver** que referência o **Tipo** ao qual este **Método** está vínculado.
+
+O **Método** obrigatóriamente deve fazer parte do mesmo **Pacote** que o **Tipo** definido no **Receiver**.
+
+O **Receiver** é colocado entre a palavra-chave **Func** e o nome do **Método**
+
+```go
+
+type Vertice struct {
+    X, Y, int
+}
+
+func (v Vertice) Somar() int {
+    return v.X + v.Y
+}
+
+func main() {
+    v := Vertice{3, 4}
+    fmt.Println(v.Somar())
+}
+
+```
+
+**Receivers** também podem ser **Ponteiros**, o que implica que **Métodos** que recebem esses **Receivers** podem alterar diretamente o valor para o qual o **Receiver** aponta.
+
+Dado que **Métodos** muito mais comumente precisam alterar os seus **Receivers**, é muito mais comum que os **Receivers** sejam **Ponteiros**.
+
+Observação importante, **Funções** que recebem um argumento, devem receber um argumento do **Tipo** especifico dele, porém, **Métodos** que possuem um **Receiver** aceitam tanto um valor como um **Ponteiro** como **Receiver** quando chamados.
+
+```go
+//AbsFunc -> Função
+//.Abs ->  Método
+
+var v Vertex
+fmt.Println(AbsFunc(v))  // OK
+fmt.Println(AbsFunc(&v)) // Compile error!
+
+var v Vertex
+fmt.Println(v.Abs()) // OK
+p := &v
+fmt.Println(p.Abs()) // OK
+```
+
+Existem dois motivos para ecolher usar um **Ponteiro** como **Receiver** ao invés de usar um valor:
+
+- Motivo 1: o **Método** pode modificar o valor para o qual o **Receiver Ponteiro** aponta;
+
+- Motivo 2: evitar copiar o valor a cada chamada do **Método**;  
+
+### 16 - Interfaces
+
+O **Tipo Interface** é um conjunto de **Métodos**. Um valor do **Tipo Interface** pode armazenar qualquer valor que implemente estes **Métodos**.
+
+Um **Tipo** implementa uma **Interface** ao implementar seus **Métodos**, fazendo isso de maneira implícita (não existe uma palavra-chave expecífica, como "implements").
+
+```go
+type InterfaceA interface {
+    MetodoA()
+}
+
+type EstruturaA struct {
+    StringA string
+}
+
+// Este método implementa a InterfaceA implicitamente
+func (x EstruturaA) MetodoA() {
+    ...
+}
+
+func main() {
+    var y InterfaceA = EstruturaA{"teste"}
+    y.MetodoA()
+}
+```
+
+O valor de **Interface** pode ser entendido como uma tupla de valor e **Tipo concreto**. Chamar um **Método** em um valor do **Tipo Interface** executa o **Método** de mesmo nome localizado no **Tipo** que tem o **Método** que implementa a **Interface**.
+
+```go
+
+type InterfaceA interface {
+    MetodoA()
+}
+
+type EstruturaA {
+    String string
+}
+
+func (estrutura *EstruturaA) MetodoA() {
+    ...
+}
+
+func (texto String) MetodoA() {
+    ...
+}
+
+// Aqui temos que EstruturaA e String agora possuem o método MetodoA e, portanto, ambas agora estão "implementando" a Interface A;
+
+// Quando o MetodoA for chamado em um valor do tipo EstruturaA, o método que ele vai executar é o MetodoA da EstrturaA e não o da String. O inverso também é válido;
+```
+
+Se o valor de **Tipo concreto** dentro da **Interface** for **nil** (pode acontecer, por exemplo, quanto usado **Tipos** com valor zero **nil** e este só foram iniciados sem atribuir nenhum valor), o **Método** será chamado com um **nil Receiver**.
+
+```go
+type I interface {
+	M()
+}
+
+type T struct {
+	S string
+}
+
+func (t *T) M() {
+	if t == nil {
+		fmt.Println("<nil>")
+		return
+	}
+	fmt.Println(t.S)
+}
+
+func main() {
+	var i I
+
+	var t *T
+	i = t           // -> Valor nil
+	describe(i)
+	i.M()
+
+	i = &T{"hello"} // -> Valor atribuído
+	describe(i)
+	i.M()
+}
+
+func describe(i I) {
+	fmt.Printf("(%v, %T)\n", i, i)
+}
+```
+
+Já o valor zero de uma **Interface** (**nil**) não possui nem valor nem **Tipo concreto** e tentar chamar **Métodos** de um valor **Tipo Interface nil** causa um erro de tempo de execução já que a tupla da **Interface** não possuí um **Tipo** para indicar qual **Método** chamar.
+
+Um **Tipo Interface** pode especificar "0" **Métodos**, sendo chamado de **Interface Vazia** nesse caso. Uma **Interface Vazia** pode receber valores de qualquer **Tipo** e são utilizadas para lidar com valores de **Tipo desconhecido**.
