@@ -27,7 +27,7 @@ func calcularRaizQuadrada(x float64) (float64, int) {
 	return resposta, indice
 }
 
-func main() {
+func loopsAndFunctions() {
 	const x = 400.0
 
 	var respostaRaizQuadradaMath = calcularRaizQuadradaMath(x)
