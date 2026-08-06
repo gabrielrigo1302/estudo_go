@@ -686,3 +686,4 @@ func describe(i I) {
 Já o valor zero de uma **Interface** (**nil**) não possui nem valor nem **Tipo concreto** e tentar chamar **Métodos** de um valor **Tipo Interface nil** causa um erro de tempo de execução já que a tupla da **Interface** não possuí um **Tipo** para indicar qual **Método** chamar.
 
 Um **Tipo Interface** pode especificar "0" **Métodos**, sendo chamado de **Interface Vazia** nesse caso. Uma **Interface Vazia** pode receber valores de qualquer **Tipo** e são utilizadas para lidar com valores de **Tipo desconhecido**.
+
