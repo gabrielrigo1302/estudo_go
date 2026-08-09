@@ -113,7 +113,7 @@ func ... {
 }
 ```
 
-Os **Tipos** básicos em GO são os seguintes:
+Os **Tipos** básicos em Go são os seguintes:
 
 - bool;
 - string;
@@ -687,3 +687,138 @@ Já o valor zero de uma **Interface** (**nil**) não possui nem valor nem **Tipo
 
 Um **Tipo Interface** pode especificar "0" **Métodos**, sendo chamado de **Interface Vazia** nesse caso. Uma **Interface Vazia** pode receber valores de qualquer **Tipo** e são utilizadas para lidar com valores de **Tipo desconhecido**.
 
+### 17 - Asserções de Tipo
+
+A **Asserção de Tipo** permite obter a **Interface** de um valor respectivo. Ao fazer essa asserção, é testa se uma variável é do **Tipo** específico e atribuí o valor deste **Tipo** à variável. Ao fazer a **Asserção de Tipo**, se não for declarado o segundo valor a ser recebido e a asserção não for de **Tipo** equivalente, isso vai causar **Pânico**.
+
+```go
+// -> t, ok := i.(T)
+...
+var valorInterface interface{} = "hello"
+
+valorString     := valorInterface.(string)  // -> hello
+valorString, ok := valorInterface.(string)  // -> hello true
+valorFloat,  ok := valorInterface.(float64) // -> 0     false
+valorFloat      := valorInterface.(float64) // -> panic: interface conversion: interface {} is string, not float64
+...
+```
+
+### 18 - Type Switch
+
+O **Type Switch** é um construto que permite realizar diversas inferências em sequência. Ele fuciona como um **Switch** no geral, mudando apenas que em cada **case** está sendo comparado os **Tipos** e não valores.
+
+```go
+...
+var valorInterface interface{} = "..."
+
+switch valor := valorInterface.(type) {
+case int:
+    ...
+case string:
+    ...
+default:
+    ...
+}
+```
+
+### 19 - Stringers
+
+Uma das **Interfaces** mais ubíqua (*recorrente, onipresente e etc*) é a **Stringer** definida pelo pacote **fmt**. A **Stringer** é um **Tipo** que se define como uma **string** e o pacote **fmt**, como muitos outros, usam essa **Interface** para exibir valores.
+
+```go
+type Stringer interface {
+    String() string
+}
+```
+
+### 20 - Errors 
+
+Programas Go expressam erros com valores **error**. O **Tipo erro** é uma **Interface** embutida similar ao **fmt.Stringer**.
+
+```go
+type error interface {
+    Error() string
+}
+```
+
+Para lidar com os retornos de erros (um valor **error**) é necessário testar se o erro é igual a **nil**.
+
+```go
+valor, erro := strconv.Atoi("42")
+
+if err != nil {
+    ...
+}
+
+...
+
+// -> error nil é um sucesso
+// -> error não nil é um fracasso
+```
+
+### 21 - Readers
+
+O pacote **io** específica a **Interface io.Reader** que representa o fim da leitura de um fluxo de dados e muitas das bibliotecas padrões do Go contém diversas implementações desta **Interface** (como arquivos, conexões de internet, compressores, cifras e outros). 
+
+Um dos **Métodos** da **Interface io.Reader** é o **Método Read** que popula uma **Slice** de bytes com dados e então retorna a quantidade de bytes populados e um valor de erro (incluindo um erro **io.EOF** quando o fluxo acaba).
+
+```go
+package main
+
+import (
+    "fmt",
+    "io",
+    "strings"
+)
+
+func main() {
+    leitor := strings.NewReader("Olá, leitor!")
+
+    sliceBytes := make([]byte, 8)
+
+    for {
+        valor, erro := leitor.Read(sliceBytes)
+        
+        fmt.Printf("valor = %v erro = %v sliceBytes = %v\n", valor, erro, sliceBytes)
+
+		fmt.Printf("sliceBytes[:valor] = %q\n", sliceBytes[:valor])
+
+        if erro == io.EOF {
+            break
+        }
+    }
+}
+```
+
+### 22 - Images
+
+O pacote **image** define a **Interface Image**.
+
+## 003 - Generics
+
+### 23 - Parâmetros de Tipo
+
+**Funções** Go podem ser escritas para funcionarem com parâmetros de múltiplos **Tipos**. O parâmetro de **Tipo** em uma **Função** aparece entre colchetes antes dos argumentos da mesma.
+
+```go
+func Indice[T comparable](slice []T, valor T) int
+```
+
+A palavra-chave **comparable** torna possível o uso dos **Operadores** == e != em valores de **Tipo** e assim comparar **Tipos**.
+
+### 24 - Tipos Genéricos
+
+Em adição à **Funções Genéricas**, Go também suporta **Tipos Genéricos**, sendo capaz de atribuir o parâmetro de **Tipo**.
+
+```go
+...
+type Lista[T any] struct {
+    next *List[T]
+    val T
+}
+...
+```
+
+## 004 - Concorrência
+
+### 25 - Goroutines
