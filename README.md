@@ -822,3 +822,167 @@ type Lista[T any] struct {
 ## 004 - Concorrência
 
 ### 25 - Goroutines
+
+Uma **Goroutine** é uma **thread** leve e gerenciada pelo **Go runtime / tempo de execução do Go**.
+
+```go
+
+go f(x, y, z) // -> declaração
+f(x, y, z) // -> inicialização
+```
+
+A avaliação dos elementos ("f", "x", "y" e "z") acontece na **Goroutine** atual. Já a execução de "f" acontece na nova **Goroutine**.
+
+As **Goroutines** rodam no mesmo espaço de endereçamento o que faz com que o acesso a memória compartilhada esteja sincronizado.
+
+### 26 - Channels
+
+**Channels** são estruturas que premitem enviar e receber valores com o **Operador** de **Channels** *"<-"*.
+
+```go
+ch <- v // Envia v para o channel
+v := <- ch // Recebe de ch e atribui o valor à v. 
+```
+
+Assim como **Maps** e **Slices**, **Channels** devem ser criados antes do uso.
+
+```go
+canal := make(chan int)
+```
+
+Por padrão, envios e recebimentos ficam bloqueados até a outra ponta estar disponível. Isto permite com que **Goroutines** se sincronizem sem travamentes ou variáveis condicionais explícitas.
+
+```go
+package main
+
+import "fmt"
+
+func somar(sliceInteiros []int, canal chan int) {
+    soma := 0
+
+    for _, valor := range sliceInteiros {
+        soma += valor
+    }
+
+    canal <- soma 
+}
+
+func main() {
+    sliceInteiros := []int{7, 2, 8, -9, 4, 0}
+
+    canal := make(chan int)
+
+    go sum(sliceInteiros[:len(sliceInteiros)/2], canal)
+    go sum(sliceInteiros[len(sliceInteiros)/2:], canal)
+
+    primeiraMetade, segundaMetade := <-c, <-c 
+
+    soma = primeiraMetade + segundaMetade
+
+    fmt.Println(primeiraMetade, segundaMetade, soma)
+}
+```
+
+### 27 - Buffered Channels
+
+**Channels** podem ser bufferizados, o que faz com que a capacidade de enviar para o **Channel** fique bloqueada enquanto o buffer estiver cheio e a capacidade de receber fique bloqueada enquanto o buffer estiver vazia. Para bufferizar um **Channel** basta passar o comprimento do buffer como segundo argumento na função **make**.
+
+```go
+canal := make(chan int, 100)
+```
+
+### 28 - Range e Close
+
+O responsável por enviar pode fechar (**close**) um **Channel** para indicar que nenhum valor mais será enviado. Já quem recebe pode testar se um **Channel** foi fechado ao atribuit um segundo parametro para ser recebido: **after**.
+
+```go
+valor, aberto := <- canal // aqui, aberto seria o after
+```
+
+Caso **after** seja falso, então não há mais valores para serem recebidos e o **Channel** está fechado. 
+
+```go
+for indice := range canal // roda até o canal ser fechado
+```
+
+Duas observações importantes:
+
+- Observação 1: Apenas que envia deve fechar o **Channel**, nunca quem recebe. Tentar enviar em um **Channel** fechado ira causar **Pânico**.
+
+- Observação 2: **Channels** não são como arquivos que precisam sempre ser fechados. Fechar é apenas necessário quando especificamente quem está recebendo precisa saber que nenhum valor mais será retornado, como por exemplo do **range**.
+
+### 29 - Select
+
+A instrução **slect** faz com que uma **Goroutine** espere por múltiplas operações de comunicação, bloqueando até que um de seus **Cases** possa ser executado, então este é rodado. Caso múltiplos estejam aptos a serem executos, então a escolha de qual será executado é aleatória.
+
+```go
+...
+select {
+    case c <- x:
+        x, y =  y, x+y
+    case <- quit:
+        fmt.Println("quit")
+        return
+}
+...
+```
+
+O **Case** padrão (**default**) em um **select** é executado caso nenhum outro **Case** esteja apto. Use este para tentar enviar ou receber sem bloquear.
+
+```go
+...
+select {
+    case valor := <- canal:
+        // fazer algo com valor
+    default:
+        // fazer outra coisa
+}
+...
+```
+
+### 30 - sync.Mutex
+
+Caso não se queira usar de comunicação, trabalhar de maneira que apenas uma **Goroutine** possa acessar uma variável por vez evitando conflitos, nesse caso, será necessário realizar uma *exclusão mútua*. O nome convencional do tipo de estrutura responsável por isso é o **Mutex**.
+
+A biblioteca padrão do Go que provê *exclusão mútua* é o **sync.Mutex** que possuí dois **Métodos**: **Lock** e **Unlock**.
+
+Com estes **Métodos** é possível criar um bloco de código para ser executado com *exclusão mútua* ao envolvê-lo com **Lock** e **Unlock**. Também é possível utilizar o **defer** para garantir que o **Mutex** será destravado.
+
+```go
+package main
+
+import (
+    "fmt"
+    "sync"
+    "time"
+)
+
+type ContadorSeguroStruct struct {
+    mutex sync.Mutex
+    valores map[string]int
+}
+
+func (contador *ContadorSeguroStruct) Incrementar(chave string) {
+    contador.mutex.Lock()
+    contador.valor[chave]++
+    contador.mutex.Unlock()
+}
+
+func (contador *ContadorSeguroStruct) Valor(chave string) int {
+    contador.mutex.Lock()
+    defer contador.mutex.Unlock()
+    return contador.valor[chave]
+}
+
+func main() {
+    contador := ContadorSeguro{valor: make(map[string]int)}
+
+    for indice := 0; indice < 1000; indice ++ {
+        go contador.Incrementar("alguma chave")
+    }
+
+    time.Sleep(time.Second)
+
+    fmt.Println(contador.Valor("alguma chave"))
+}
+```
