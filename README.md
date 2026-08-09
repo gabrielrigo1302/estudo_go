@@ -986,3 +986,32 @@ func main() {
     fmt.Println(contador.Valor("alguma chave"))
 }
 ```
+
+## 005 - Conteúdo Extra
+
+- Referências, tutoriais, vídeos e mais: 
+    - https://go.dev/doc/ **(Go Documentation)**
+
+- Como organizar e trabalhar com código Go: 
+    - https://go.dev/doc/code **(How to Write Go Code)**
+
+- Biblioteca padrão:
+    - https://go.dev/pkg/ **(Package reference)**
+
+- Ajuda com a linguagem em si: 
+    - https://go.dev/ref/spec **Language Spec**
+
+- Concorrência:
+    - https://www.youtube.com/watch?v=f6kdp27TYZs e https://go.dev/talks/2012/concurrency.slide **Go Concurrency Patterns**
+    - https://www.youtube.com/watch?v=QDDwwePbDtw e https://go.dev/talks/2013/advconc.slide **Advanced Go Concurrency Patterns**
+    - https://go.dev/doc/codewalk/sharemem/ **(Share Memory by Communicating)**
+
+- Desenvolvimento WEB:
+    - https://vimeo.com/53221558 e https://go.dev/talks/2012/simple.slide **(A simple programming environment)**
+    - https://go.dev/doc/articles/wiki/ **(Writing Web Applications)**
+
+- Tipo de funções Go:
+    - https://go.dev/doc/codewalk/functions/ **(First Class Functions in GO)**
+
+- Artigos:
+    - https://go.dev/blog/ **Go Blog**
