@@ -989,6 +989,15 @@ func main() {
 
 ## 005 - Conteúdo Extra
 
+- Aprofundamento na linguagem:
+    - https://go.dev/doc/effective_go **(Effective Go)**
+
+- Exercícios:
+    - https://exercism.org/tracks/go **(Go Track no Exercism)**
+
+- Exemplos para referência:
+    - https://gobyexample.com/ **(Go By Example)**
+
 - Referências, tutoriais, vídeos e mais: 
     - https://go.dev/doc/ **(Go Documentation)**
 
